@@ -41,6 +41,8 @@ variance and sorts them perfectly by species, every mouse on one side, every hum
 the other. Cell type only appears in the second component. So the elegant story I had
 begun to tell about the mouse ordering was about the mouse, and I stopped telling it.
 
+![Species separates the profiles more cleanly than cell type does](species_versus_cell_type.png)
+
 **The vessel wall.** In a brain vascular atlas, pericytes turn out to be closest to
 smooth muscle cells, rho 0.98, not to the endothelial cells they are wrapped around.
 What divides pericytes from smooth muscle is the respiratory chain: smooth muscle is

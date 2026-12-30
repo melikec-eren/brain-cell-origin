@@ -124,6 +124,10 @@ published labels, and the marker evidence is printed in the notebook so it can b
 disagreed with. Clustering used principal components followed by k-means. Pathway
 definitions come from MitoCarta 3.0 (mouse).
 
+## Code
+
+The scoring, the nulls and the power calculations come from [mitoscore](https://github.com/melikec-eren/mitoscore), a small tested package pulled out of this work.
+
 ## Public data
 - Mouse brain purified cell types: GEO GSE52564
 - Human brain purified cell types: GEO GSE73721

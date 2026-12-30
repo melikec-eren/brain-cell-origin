@@ -2,113 +2,123 @@
 
 Does where a brain cell comes from predict how it spends its mitochondrial budget?
 
-Status: complete. The answer is no. One dataset appeared to support the idea, and a
-pre-specified replication did not confirm it.
+Status: finished. The answer is no, and it took four datasets and one embarrassing
+detour to be sure of it.
 
-## The question
+## The idea
 
-Microglia derive from yolk sac mesoderm. Endothelial cells are mesoderm. Neurons,
-astrocytes, oligodendrocytes and their precursors are neuroectoderm. Mural cells are
-mixed: in the forebrain a large share derive from the neural crest, elsewhere from
-mesoderm. If embryonic origin leaves a lasting mark on metabolism, cells that share an
-origin should share a mitochondrial profile, even when they sit in different niches and
-do different work.
+It is a tidy thought. Microglia come from the yolk sac, endothelial cells from mesoderm,
+while neurons, astrocytes, oligodendrocytes and their precursors come from
+neuroectoderm. Mural cells refuse to be tidy: in the forebrain most of them are neural
+crest, elsewhere they are mesoderm. If a cell's origin leaves a lasting mark on its
+metabolism, then cells that share an origin should still resemble each other in the
+adult brain, however differently they end up earning a living.
 
-## The measure
+That is the kind of hypothesis that is pleasant to believe and worth trying to break.
 
-Each pathway is scored within a cell type as the mean expression of its genes minus the
-mean of all other measured MitoCarta genes. The grouping is then tested by exact
-permutation: count the pathways where a group of cell types sits entirely outside the
-range of all the others, and rank that count among every possible group of the same
-size. With seven cell types there are 21 pairs, so the smallest attainable p is 0.048.
+## How it was measured
 
-## What happened, in order
+Within each cell type, a pathway is scored as the mean expression of its genes minus the
+mean of every other measured MitoCarta gene. Then the grouping is put on trial: count
+the pathways where a group of cell types sits entirely outside the range of all the
+others, and see where that count ranks among every possible group of the same size.
+Seven cell types give 21 pairs, so the best p this test can ever return is 0.048. It is
+a blunt instrument, but an honest one.
 
-**Mouse, purified cell types.** The mesoderm pair separates 18 per cent of pathways,
-sixth of ten pairs. The strongest pairings cross origin: astrocyte with OPC, and
-endothelial cell with myelinating oligodendrocyte.
+## What actually happened
 
-**Human, purified cell types.** 24 per cent, fourth of ten. Astrocyte with endothelial
-cell is among the strongest pairs.
+**Mouse, purified cell types.** The mesoderm pair separates 18 per cent of pathways and
+comes sixth of ten. The strongest pairs ignore germ layers entirely: astrocyte with OPC,
+and endothelial cell with myelinating oligodendrocyte. Not a promising start.
 
-**Across the two species.** Each cell type's own profile is well conserved, with rank
-correlations between 0.80 and 0.84. The rankings are not. The first principal component
-of the ten combined profiles explains 43 per cent of the variance and separates the two
-species completely, with every mouse sample on one side and every human sample on the
-other. Cell type appears only in the second component. The finer orderings within one
-species therefore carry no weight, and an interpretation drawn from the mouse ordering
-was withdrawn.
+**Human, purified cell types.** 24 per cent, fourth of ten. Astrocyte sits happily
+beside endothelial cell, which it has no business doing.
 
-**The vessel wall.** In a brain vascular atlas, pericytes are closest to smooth muscle
-cells (rho 0.98) rather than to endothelial cells. What separates pericytes from smooth
-muscle is the respiratory chain: smooth muscle scores higher on complex III subunits by
-1.44, on the TCA cycle by 1.29 and on OXPHOS subunits by 1.10. A contractile cell is
-built for oxidative work. Function, not origin.
+**Putting the two species side by side.** Each cell type's own profile is well conserved
+across species, with rank correlations of 0.80 to 0.84. The rankings are not conserved
+at all. The first principal component of the ten profiles takes 43 per cent of the
+variance and sorts them perfectly by species, every mouse on one side, every human on
+the other. Cell type only appears in the second component. So the elegant story I had
+begun to tell about the mouse ordering was about the mouse, and I stopped telling it.
 
-**Single cell cortex and hippocampus.** The first test grouped microglia, endothelial
-cells and mural cells together as mesoderm, and gave rank 7 of 35, p = 0.200. That
-grouping was wrong for this tissue, because forebrain mural cells are largely neural
-crest derived and belong on the ectoderm side. Regrouped as microglia and endothelial
-cells alone, the pair separates 29 of 82 pathways and ranks first of 21, p = 0.048. A
-positive result, but reached after the first grouping failed, which is how false
-positives are made.
+**The vessel wall.** In a brain vascular atlas, pericytes turn out to be closest to
+smooth muscle cells, rho 0.98, not to the endothelial cells they are wrapped around.
+What divides pericytes from smooth muscle is the respiratory chain: smooth muscle is
+higher on complex III subunits by 1.44, the TCA cycle by 1.29 and OXPHOS subunits by
+1.10. A cell that contracts for a living builds itself accordingly. Function, not
+ancestry.
 
-**Pre-specified replication.** The test below was written out before the fourth dataset
-was touched. In mouse frontal cortex metacells the pair separates 12 of 89 pathways and
-ranks sixth of 21, p = 0.286. Not confirmed.
+**Single cell cortex and hippocampus.** Here I made the interesting mistake. I grouped
+microglia, endothelial cells and mural cells together as mesoderm, which gave rank 7 of
+35 and p = 0.200. Then I remembered that forebrain mural cells are mostly neural crest,
+and this tissue is all forebrain, so they were sitting in the wrong germ layer. Regroup
+to microglia and endothelial cells alone and the pair separates 29 of 82 pathways, rank
+1 of 21, p = 0.048.
+
+A result at last. It was also a result I had reached by changing the grouping after the
+first one failed, which is the standard recipe for a false positive, so it could not be
+left standing on its own.
+
+**The test I wrote down before looking.** Written out in full, then run once on a fourth
+dataset. Mouse frontal cortex metacells: 12 of 89 pathways, rank 6 of 21, p = 0.286. Not
+confirmed. The tidy thought does not survive.
 
 ![Rank of the mesoderm pair across four datasets](origin_test_across_datasets.png)
 
-## The pre-specified test, as written before the data were loaded
+## The test, exactly as written before the data were loaded
 
-- Data: an independent mouse brain dataset containing mural cells, microglia,
-  endothelial cells, neurons, astrocytes, oligodendrocytes and OPCs.
-- Group tested: microglia and endothelial cells, against the other five. No other
-  grouping to be substituted afterwards.
-- Statistic: the number of MitoCarta pathways where the pair sits entirely outside the
-  range of the rest.
-- Test: rank that count among all 21 pairs, tie-inclusive exact p = rank / 21.
-- Decision: p at or below 0.05 confirms; otherwise not confirmed.
+- Data: an independent mouse brain dataset with mural cells, microglia, endothelial
+  cells, neurons, astrocytes, oligodendrocytes and OPCs.
+- Group tested: microglia and endothelial cells against the other five. No substitutions
+  afterwards.
+- Statistic: pathways where the pair sits entirely outside the range of the rest.
+- Test: rank among all 21 pairs, tie-inclusive exact p = rank / 21.
+- Decision: p at or below 0.05 confirms, otherwise it does not.
 - Scoring: the same function, pathways with at least 8 genes present and at least 80
   comparison genes.
-- One run. Neither the threshold nor the cell type list to be changed afterwards.
+- One run. Neither the threshold nor the cell type list to be adjusted afterwards.
 
-## Conclusion
+## Where this leaves it
 
-Across four datasets, embryonic origin does not organise the mitochondrial pathway
-profile of brain cells. What does organise it, at least within the vessel wall, is what
-the cell has to do. Beyond that, species differences outweigh cell type differences in
-these data, which limits how far any cross-species ordering can be pushed.
+Embryonic origin does not organise the mitochondrial programme of brain cells. Four
+datasets, one positive result, and that one did not replicate under a test written in
+advance. What does organise the programme, at least inside the vessel wall, is the work
+the cell does. And across species, the species difference is larger than the differences
+between cell types, which should make anyone cautious about ranking cell types in a
+single animal and calling it biology.
 
-## What I got wrong
+## Things I got wrong
 
-Grouping forebrain mural cells with mesoderm, when most of them are neural crest.
+I put forebrain mural cells in the mesoderm group, when most of them are neural crest.
+The data noticed before I did.
 
-Redefining the group after a negative result and then reading the new p value as though
-it had been planned. The pre-specified replication exists because of this.
+I redefined the group after a negative result and briefly treated the new p value as
+though I had planned it all along. The pre-specified replication exists because of that,
+and it is the most useful thing in this repository.
 
-Reading an axis out of the mouse ordering before checking whether the ordering holds in
-human. It does not.
+I started reading an axis out of the mouse ordering before checking it in human. It is
+not there in human.
 
-## Open questions
+## Still open
 
-Pericyte origin cannot be resolved without regional annotation, so neural crest and
-mesoderm pericytes are pooled here.
+Pericyte origin cannot be settled without regional annotation, so neural crest and
+mesoderm pericytes are pooled here and the most interesting cell in the question is the
+one we can least resolve.
 
 The competitive score depends on which cell types are in the comparison set, which is
-the most likely reason the same pair ranks sixth in one dataset and first in another. A
-score that does not depend on the panel would settle this.
+the likeliest reason the same pair comes sixth in one dataset and first in another. A
+score that does not depend on the panel would decide this properly.
 
-Metacells and pseudobulk profiles carry no within-type error, so no confidence interval
-is available for any single score.
+Metacells and pseudobulk give no within-type error, so none of these scores carries a
+confidence interval.
 
 ## Method
 
 Counts were normalised to counts per million and log transformed. Cell types in the
 single cell and metacell datasets were assigned from canonical markers rather than from
-published labels, and the marker evidence is printed in the notebook. Clustering used
-principal components followed by k-means. Pathway definitions come from MitoCarta 3.0
-(mouse).
+published labels, and the marker evidence is printed in the notebook so it can be
+disagreed with. Clustering used principal components followed by k-means. Pathway
+definitions come from MitoCarta 3.0 (mouse).
 
 ## Public data
 
@@ -121,8 +131,8 @@ MitoCarta 3.0, Broad Institute
 
 ## Related
 
-The pathway score and the exact grouping test were developed in microglia-mitochondria
-and microglia-evolution.
+The pathway score and the exact grouping test come from microglia-mitochondria and
+microglia-evolution.
 
 ## Author
 

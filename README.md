@@ -123,13 +123,12 @@ disagreed with. Clustering used principal components followed by k-means. Pathwa
 definitions come from MitoCarta 3.0 (mouse).
 
 ## Public data
-
-Mouse brain purified cell types: GEO GSE52564
-Human brain purified cell types: GEO GSE73721
-Mouse cortex and hippocampus, single cell: GEO GSE60361
-Mouse brain atlas metacells: GEO GSE116470
-Mouse brain vasculature: GEO GSE98816
-MitoCarta 3.0, Broad Institute
+- Mouse brain purified cell types: GEO GSE52564
+- Human brain purified cell types: GEO GSE73721
+- Mouse cortex and hippocampus, single cell: GEO GSE60361
+- Mouse brain atlas metacells: GEO GSE116470
+- Mouse brain vasculature: GEO GSE98816
+- MitoCarta 3.0, Broad Institute
 
 ## Related
 

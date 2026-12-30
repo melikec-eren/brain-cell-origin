@@ -12,7 +12,7 @@ while neurons, astrocytes, oligodendrocytes and their precursors come from
 neuroectoderm. Mural cells refuse to be tidy: in the forebrain most of them are neural
 crest, elsewhere they are mesoderm. If a cell's origin leaves a lasting mark on its
 metabolism, then cells that share an origin should still resemble each other in the
-adult brain, however differently they end up earning a living.
+adult brain, however differently they end up earning a living. 
 
 That is the kind of hypothesis that is pleasant to believe and worth trying to break.
 

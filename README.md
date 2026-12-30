@@ -1,4 +1,5 @@
 # Brain cells by embryonic origin
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25788307.svg)](https://doi.org/10.5281/zenodo.25788307)
 
 Does where a brain cell comes from predict how it spends its mitochondrial budget?
 

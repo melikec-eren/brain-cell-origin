@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite it as below."
+title: "Brain cells by embryonic origin: a pre-specified test across four public datasets"
+abstract: >
+  Tests whether embryonic origin predicts the mitochondrial pathway profile of brain
+  cells, using purified cell types, single cell data and metacells from four public
+  datasets. The grouping was pre-specified before the fourth dataset and did not
+  replicate.
+type: software
+authors:
+  - family-names: Eren
+    given-names: Melike Cansel
+    orcid: "https://orcid.org/0000-0001-8629-6145"
+repository-code: "https://github.com/melikec-eren/brain-cell-origin"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-30"
+keywords:
+  - microglia
+  - mitochondria
+  - neuroimmunometabolism
+  - single cell RNA-seq
+  - reproducibility
